@@ -1,0 +1,4 @@
+Bhojpuri: intent=pension_status, canonical=मेरा पेंशन तीन महीना से नइखे मिला, entities={'month_count': 3}
+Awadhi: intent=pension_status, canonical=मेरा पेंशन नहींहीं मिलल, entities={}
+Hindi: intent=pension_status, canonical=मेरा पेंशन तीन महीना से नहीं मिला, entities={'month_count': 3}
+Grievance: intent=file_grievance, canonical=शिकायत दर्ज करनी है पेंशन नहीं मिली, entities={'issue_code': 'OTHER'}

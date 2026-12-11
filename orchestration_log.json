@@ -1,0 +1,77 @@
+{
+  "runs": [
+    {
+      "agent_id": 1,
+      "agent_name": "dressing-room",
+      "status": "completed",
+      "timestamp": "2026-12-05T23:06:45.585372"
+    },
+    {
+      "agent_id": 2,
+      "agent_name": "pitch-report",
+      "status": "completed",
+      "timestamp": "2026-12-05T23:06:46.591596"
+    },
+    {
+      "agent_id": 3,
+      "agent_name": "auction",
+      "status": "completed",
+      "timestamp": "2026-12-05T23:06:47.595628"
+    },
+    {
+      "agent_id": 4,
+      "agent_name": "scouting",
+      "status": "completed",
+      "timestamp": "2026-12-05T23:06:48.600702"
+    },
+    {
+      "agent_id": 5,
+      "agent_name": "picking-the-xi",
+      "status": "completed",
+      "timestamp": "2026-12-05T23:06:49.607325"
+    },
+    {
+      "agent_id": 6,
+      "agent_name": "captains-plan",
+      "status": "completed",
+      "timestamp": "2026-12-05T23:06:50.617848"
+    },
+    {
+      "agent_id": 7,
+      "agent_name": "setting-the-field",
+      "status": "completed",
+      "timestamp": "2026-12-05T23:06:51.632428"
+    },
+    {
+      "agent_id": 8,
+      "agent_name": "middle-overs",
+      "status": "completed",
+      "timestamp": "2026-12-05T23:06:52.650961"
+    },
+    {
+      "agent_id": 9,
+      "agent_name": "impact-player",
+      "status": "completed",
+      "timestamp": "2026-12-05T23:06:53.709998"
+    },
+    {
+      "agent_id": 10,
+      "agent_name": "third-umpire",
+      "status": "completed",
+      "timestamp": "2026-12-05T23:06:54.715882"
+    },
+    {
+      "agent_id": 11,
+      "agent_name": "death-overs",
+      "status": "completed",
+      "timestamp": "2026-12-05T23:06:55.721117"
+    },
+    {
+      "agent_id": 12,
+      "agent_name": "press-conference",
+      "status": "completed",
+      "timestamp": "2026-12-05T23:06:56.726822"
+    }
+  ],
+  "current_agent": 12
+}

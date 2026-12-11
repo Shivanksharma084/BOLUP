@@ -1,0 +1,48 @@
+--- DIALECT DETECTION ---
+Input: हमार पेंशन तीन महीना से नइखे मिलल
+  Detected: bhojpuri (confidence: 0.8999999999999999)
+  Expected: bhojpuri
+
+Input: हमार पेंशन नाहीं मिलल
+  Detected: awadhi (confidence: 0.8999999999999999)
+  Expected: awadhi
+
+Input: मेरा पेंशन तीन महीना से नहीं मिला
+  Detected: hindi (confidence: 0.95)
+  Expected: hindi
+
+Input: शिकायत दर्ज करनी है पेंशन नहीं मिली
+  Detected: hindi (confidence: 0.8999999999999999)
+  Expected: hindi
+
+Input: नमस्ते मेरा नाम राम है
+  Detected: hindi (confidence: 0.95)
+  Expected: hindi
+
+--- NORMALIZATION ---
+Input: हमार पेंशन तीन महीना से नइखे मिलल
+  Canonical: मेरा पेंशन तीन महीना से नइखे मिला
+  Intent: pension_status (confidence: 0.95)
+  Entities: {'month_count': 3}
+
+Input: हमार पेंशन नाहीं मिलल
+  Canonical: मेरा पेंशन नहींहीं मिलल
+  Intent: pension_status (confidence: 0.7)
+  Entities: {}
+
+Input: मेरा पेंशन तीन महीना से नहीं मिला
+  Canonical: मेरा पेंशन तीन महीना से नहीं मिला
+  Intent: pension_status (confidence: 0.95)
+  Entities: {'month_count': 3}
+
+Input: शिकायत दर्ज करनी है पेंशन नहीं मिली
+  Canonical: शिकायत दर्ज करनी है पेंशन नहीं मिली
+  Intent: file_grievance (confidence: 0.7)
+  Entities: {'issue_code': 'OTHER'}
+
+Input: नमस्ते मेरा नाम राम है
+  Canonical: नमस्ते मेरा नाम राम है
+  Intent: greeting (confidence: 0.7)
+  Entities: {}
+
+Demo completed successfully!

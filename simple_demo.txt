@@ -1,0 +1,7 @@
+SIMPLE DEMO
+State: greet_consent, Response: नमस्ते! मैं बोल यूपी हूँ। आपकी पेंशन संबंधी सहायता...
+State: listen, Response: धन्यवाद! कृपया बताएं मैं कैसे मदद कर सकता हूँ।...
+State: clarify, Response: शिकायत दर्ज करने के लिए, कृपया अपने आधार नंबर के अ..., wait: True
+State: read_back, Response: ..., wait: False
+State: confirm, Response: कृपया पुष्टि करें: आधार अंतिम 4 अंक: 5678, योजना: ..., wait: True
+State: act, Response: ..., wait: False

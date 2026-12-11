@@ -1,0 +1,8 @@
+DEBUG DEMO
+Turn 1: State=greet_consent, Wait=True
+Turn 2: State=listen, Wait=True, pending_conf=None
+Turn 3: State=clarify, Wait=True, grievance_draft=None, pending_conf=None
+Turn 4: State=clarify, Wait=True, aadhaar=5678, pending_conf=None
+Turn 5: State=read_back, Wait=False, issue_code=PENSION_DELAY, pending_conf=None
+Turn 6: State=confirm, Wait=True, pending_conf={'action': 'file_grievance', 'data': {'aadhaar_last4': '5678', 'scheme_id': 'old_age_pension', 'issue_code': 'PENSION_DELAY', 'month_count': None, 'description': 'User requested grievance'}}, pending_tool=[]
+Auto 0: State=confirm, Wait=True, pending_conf={'action': 'file_grievance', 'data': {'aadhaar_last4': '5678', 'scheme_id': 'old_age_pension', 'issue_code': 'PENSION_DELAY', 'month_count': None, 'description': 'User requested grievance'}}, last_results=[]

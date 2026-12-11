@@ -1,0 +1,42 @@
+{
+  "description": "Bol UP Dialect Benchmark Manifest",
+  "version": "1.0",
+  "clips": [
+    {
+      "clip_id": "bhojpuri_001",
+      "dialect": "bhojpuri",
+      "audio_path": "audio/bhojpuri/bhojpuri_001.wav",
+      "transcript_path": "transcripts/bhojpuri/bhojpuri_001.txt",
+      "duration_sec": 5.2,
+      "topic": "pension",
+      "reference_text": "हमार पेंशन तीन महीना से नइखे मिलल"
+    },
+    {
+      "clip_id": "bhojpuri_002",
+      "dialect": "bhojpuri",
+      "audio_path": "audio/bhojpuri/bhojpuri_002.wav",
+      "transcript_path": "transcripts/bhojpuri/bhojpuri_002.txt",
+      "duration_sec": 4.8,
+      "topic": "grievance",
+      "reference_text": "शिकायत दर्ज करा के बा की पेंशन नइखे आईल"
+    },
+    {
+      "clip_id": "awadhi_001",
+      "dialect": "awadhi",
+      "audio_path": "audio/awadhi/awadhi_001.wav",
+      "transcript_path": "transcripts/awadhi/awadhi_001.txt",
+      "duration_sec": 6.1,
+      "topic": "pension",
+      "reference_text": "मोर पेंशन तीन महीना से नाहीं आइल बा"
+    },
+    {
+      "clip_id": "awadhi_002",
+      "dialect": "awadhi",
+      "audio_path": "audio/awadhi/awadhi_002.wav",
+      "transcript_path": "transcripts/awadhi/awadhi_002.txt",
+      "duration_sec": 5.5,
+      "topic": "scheme",
+      "reference_text": "वृद्धा पेंशन के बारे में जानकारी चाही"
+    }
+  ]
+}

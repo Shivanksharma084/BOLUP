@@ -1,0 +1,614 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="claude:viewport-fit-sides" content="cover">
+  <title>Bol UP – Voice Demo</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Poppins:wght@500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #f8fafc;
+      --fg: #0f172a;
+      --fg-muted: #475569;
+      --accent: #0ea5e9;
+      --accent-hover: #0284c7;
+      --accent-light: #e0f2fe;
+      --card: #ffffff;
+      --border: #e2e8f0;
+      --border-strong: #cbd5e1;
+      --success: #16a34a;
+      --success-light: #dcfce7;
+      --warning: #f59e0b;
+      --warning-light: #fef3c7;
+      --error: #dc2626;
+      --error-light: #fee2e2;
+      --ring: #0ea5e9;
+      --shadow-sm: 0 1px 2px 0 rgb(0 0 0 / 0.05);
+      --shadow: 0 4px 6px -1px rgb(0 0 0 / 0.1), 0 2px 4px -2px rgb(0 0 0 / 0.1);
+      --shadow-lg: 0 10px 15px -3px rgb(0 0 0 / 0.1), 0 4px 6px -4px rgb(0 0 0 / 0.1);
+      --radius-sm: 6px;
+      --radius: 10px;
+      --radius-lg: 16px;
+      --font-display: "Poppins", system-ui, sans-serif;
+      --font-body: "Inter", system-ui, sans-serif;
+      --font-mono: "JetBrains Mono", "Fira Code", monospace;
+      --transition: 150ms ease;
+    }
+
+    @media (prefers-color-scheme: dark) {
+      :root:not([data-theme="light"]) {
+        --bg: #0b1020;
+        --fg: #f1f5f9;
+        --fg-muted: #94a3b8;
+        --accent: #38bdf8;
+        --accent-hover: #0ea5e9;
+        --accent-light: #1e3a5f;
+        --card: #111827;
+        --border: #1f2937;
+        --border-strong: #374151;
+        --success: #22c55e;
+        --success-light: #14532d;
+        --warning: #fbbf24;
+        --warning-light: #422006;
+        --error: #ef4444;
+        --error-light: #450a0a;
+        --ring: #38bdf8;
+        --shadow-sm: 0 1px 2px 0 rgb(0 0 0 / 0.3);
+        --shadow: 0 4px 6px -1px rgb(0 0 0 / 0.4), 0 2px 4px -2px rgb(0 0 0 / 0.3);
+        --shadow-lg: 0 10px 15px -3px rgb(0 0 0 / 0.4), 0 4px 6px -4px rgb(0 0 0 / 0.3);
+        color-scheme: dark;
+      }
+    }
+
+    :root[data-theme="dark"] {
+      --bg: #0b1020;
+      --fg: #f1f5f9;
+      --fg-muted: #94a3b8;
+      --accent: #38bdf8;
+      --accent-hover: #0ea5e9;
+      --accent-light: #1e3a5f;
+      --card: #111827;
+      --border: #1f2937;
+      --border-strong: #374151;
+      --success: #22c55e;
+      --success-light: #14532d;
+      --warning: #fbbf24;
+      --warning-light: #422006;
+      --error: #ef4444;
+      --error-light: #450a0a;
+      --ring: #38bdf8;
+      --shadow-sm: 0 1px 2px 0 rgb(0 0 0 / 0.3);
+      --shadow: 0 4px 6px -1px rgb(0 0 0 / 0.4), 0 2px 4px -2px rgb(0 0 0 / 0.3);
+      --shadow-lg: 0 10px 15px -3px rgb(0 0 0 / 0.4), 0 4px 6px -4px rgb(0 0 0 / 0.3);
+      color-scheme: dark;
+    }
+
+    * { box-sizing: border-box; }
+    *:focus-visible { outline: 2px solid var(--ring); outline-offset: 2px; }
+
+    html, body { height: 100%; }
+    body {
+      margin: 0;
+      font-family: var(--font-body);
+      background: var(--bg);
+      color: var(--fg);
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+      display: flex;
+      flex-direction: column;
+      min-height: 100vh;
+    }
+
+    .page { flex: 1; display: flex; flex-direction: column; padding: clamp(24px, 4vw, 48px) max(16px, env(safe-area-inset-left, 0px)) max(48px, env(safe-area-inset-bottom, 0px)) max(16px, env(safe-area-inset-right, 0px)); }
+
+    .container { width: 100%; max-width: 640px; margin: 0 auto; display: flex; flex-direction: column; gap: 24px; }
+
+    header { text-align: center; padding-block: 8px; }
+    .logo { display: inline-flex; align-items: center; gap: 10px; font-family: var(--font-display); font-weight: 700; font-size: clamp(28px, 5vw, 40px); color: var(--fg); letter-spacing: -0.02em; }
+    .logo-mark { width: 44px; height: 44px; border-radius: 12px; background: linear-gradient(135deg, var(--accent), #6366f1); display: flex; align-items: center; justify-content: center; color: white; font-size: 20px; box-shadow: var(--shadow); }
+    .tagline { margin-top: 8px; color: var(--fg-muted); font-size: clamp(14px, 2.5vw, 16px); font-weight: 400; }
+
+    .demo-card { background: var(--card); border: 1px solid var(--border); border-radius: var(--radius-lg); padding: 24px; box-shadow: var(--shadow); }
+
+    .status-bar { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding-bottom: 16px; border-bottom: 1px solid var(--border); margin-bottom: 20px; }
+    .status-item { display: flex; align-items: center; gap: 8px; font-size: 13px; color: var(--fg-muted); }
+    .status-dot { width: 8px; height: 8px; border-radius: 50%; background: var(--border-strong); transition: background var(--transition); }
+    .status-dot.active { background: var(--success); box-shadow: 0 0 0 3px var(--success-light); }
+    .status-dot.recording { background: var(--error); animation: pulse 1.5s ease-in-out infinite; box-shadow: 0 0 0 3px var(--error-light); }
+    .status-dot.processing { background: var(--warning); animation: pulse 1s ease-in-out infinite; box-shadow: 0 0 0 3px var(--warning-light); }
+    @keyframes pulse { 0%, 100% { opacity: 1; } 50% { opacity: 0.5; } }
+
+    .mic-section { display: flex; flex-direction: column; align-items: center; gap: 20px; }
+    .mic-button { position: relative; width: 120px; height: 120px; border-radius: 50%; border: none; background: var(--accent); color: white; cursor: pointer; display: flex; align-items: center; justify-content: center; box-shadow: var(--shadow-lg); transition: transform var(--transition), box-shadow var(--transition), background var(--transition); }
+    .mic-button:hover:not(:disabled) { transform: scale(1.03); box-shadow: 0 12px 24px -4px rgb(14 165 233 / 0.4); }
+    .mic-button:active:not(:disabled) { transform: scale(0.97); }
+    .mic-button:disabled { opacity: 0.6; cursor: not-allowed; }
+    .mic-button.recording { background: var(--error); animation: record-pulse 1.5s ease-in-out infinite; }
+    .mic-button.processing { background: var(--warning); cursor: wait; }
+    @keyframes record-pulse { 0%, 100% { box-shadow: 0 0 0 0 rgb(220 38 38 / 0.4), var(--shadow-lg); } 50% { box-shadow: 0 0 0 20px rgb(220 38 38 / 0), var(--shadow-lg); } }
+    .mic-icon { width: 48px; height: 48px; stroke-width: 2.5; transition: opacity var(--transition), transform var(--transition); }
+    .mic-button.recording .mic-icon { animation: mic-bounce 0.5s ease-in-out infinite; }
+    @keyframes mic-bounce { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.1); } }
+    .mic-button.processing .mic-icon { opacity: 0; }
+    .mic-button.processing::after { content: ""; width: 28px; height: 28px; border: 3px solid rgba(255,255,255,0.3); border-top-color: white; border-radius: 50%; animation: spin 0.8s linear infinite; }
+    @keyframes spin { to { transform: rotate(360deg); } }
+
+    .mic-label { font-family: var(--font-display); font-weight: 600; font-size: 18px; text-align: center; color: var(--fg); }
+    .mic-hint { font-size: 13px; color: var(--fg-muted); text-align: center; max-width: 280px; }
+
+    .transcript-section { margin-top: 8px; }
+    .transcript-label { font-size: 12px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.08em; color: var(--fg-muted); margin-bottom: 10px; }
+    .transcript { min-height: 100px; max-height: 240px; overflow-y: auto; padding: 16px; background: var(--bg); border: 1px solid var(--border); border-radius: var(--radius); font-family: var(--font-body); font-size: 14px; line-height: 1.7; }
+    .transcript.empty { display: flex; align-items: center; justify-content: center; color: var(--fg-muted); min-height: 100px; }
+    .transcript-entry { display: flex; gap: 10px; margin-bottom: 12px; animation: fade-in 0.2s ease; }
+    .transcript-entry:last-child { margin-bottom: 0; }
+    @keyframes fade-in { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: translateY(0); } }
+    .transcript-avatar { width: 32px; height: 32px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 12px; font-weight: 600; flex-shrink: 0; }
+    .transcript-avatar.user { background: var(--accent-light); color: var(--accent); }
+    .transcript-avatar.agent { background: linear-gradient(135deg, #6366f1, #8b5cf6); color: white; }
+    .transcript-content { flex: 1; min-width: 0; }
+    .transcript-role { font-size: 11px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.05em; color: var(--fg-muted); margin-bottom: 2px; }
+    .transcript-text { color: var(--fg); word-wrap: break-word; }
+    .transcript-meta { font-size: 11px; color: var(--fg-muted); margin-top: 4px; display: flex; gap: 12px; flex-wrap: wrap; }
+    .transcript-confidence { font-family: var(--font-mono); }
+
+    .dialect-badge { display: inline-flex; align-items: center; gap: 6px; padding: 4px 10px; background: var(--accent-light); color: var(--accent); border-radius: 999px; font-size: 11px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.05em; }
+    .dialect-badge.unknown { background: var(--warning-light); color: var(--warning); }
+
+    .actions { display: flex; gap: 10px; justify-content: center; flex-wrap: wrap; margin-top: 8px; }
+    .btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; padding: 10px 18px; border-radius: var(--radius); font-family: var(--font-body); font-size: 14px; font-weight: 500; border: 1px solid transparent; cursor: pointer; transition: all var(--transition); }
+    .btn-primary { background: var(--accent); color: white; border-color: var(--accent); }
+    .btn-primary:hover:not(:disabled) { background: var(--accent-hover); border-color: var(--accent-hover); }
+    .btn-secondary { background: var(--card); color: var(--fg); border-color: var(--border); }
+    .btn-secondary:hover:not(:disabled) { background: var(--bg); border-color: var(--border-strong); }
+    .btn:disabled { opacity: 0.5; cursor: not-allowed; }
+    .btn-sm { padding: 8px 14px; font-size: 13px; }
+
+    .audio-player { width: 100%; margin-top: 8px; }
+    .audio-player audio { width: 100%; }
+
+    .footer { text-align: center; padding: 24px 16px; color: var(--fg-muted); font-size: 12px; border-top: 1px solid var(--border); margin-top: auto; }
+    .footer a { color: var(--accent); text-decoration: none; }
+    .footer a:hover { text-decoration: underline; }
+
+    @media (max-width: 480px) {
+      .mic-button { width: 100px; height: 100px; }
+      .mic-icon { width: 40px; height: 40px; }
+      .demo-card { padding: 20px 16px; }
+      .actions { flex-direction: column; align-items: stretch; }
+      .btn { width: 100%; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; }
+    }
+  </style>
+</head>
+<body>
+  <div class="page">
+    <div class="container">
+      <header>
+        <div class="logo">
+          <span class="logo-mark" aria-hidden="true">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3Z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2"/><line x1="12" y1="19" x2="12" y2="22"/><line x1="8" y1="23" x2="16" y2="23"/></svg>
+          </span>
+          Bol UP
+        </div>
+        <p class="tagline">Voice-first AI for Bhojpuri, Awadhi, Braj &amp; Bundeli</p>
+      </header>
+
+      <main class="demo-card" role="main">
+        <div class="status-bar" aria-live="polite" aria-atomic="true">
+          <div class="status-item">
+            <span class="status-dot" id="asr-status" aria-hidden="true"></span>
+            <span>ASR: <span id="asr-label">Idle</span></span>
+          </div>
+          <div class="status-item">
+            <span class="status-dot" id="agent-status" aria-hidden="true"></span>
+            <span>Agent: <span id="agent-label">Ready</span></span>
+          </div>
+          <div class="status-item">
+            <span class="status-dot" id="tts-status" aria-hidden="true"></span>
+            <span>TTS: <span id="tts-label">Idle</span></span>
+          </div>
+        </div>
+
+        <div class="mic-section">
+          <button class="mic-button" id="mic-btn" aria-label="Start recording" aria-pressed="false" type="button">
+            <svg class="mic-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3Z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2"/><line x1="12" y1="19" x2="12" y2="22"/><line x1="8" y1="23" x2="16" y2="23"/></svg>
+          </button>
+          <div>
+            <p class="mic-label" id="mic-label">Tap to speak</p>
+            <p class="mic-hint" id="mic-hint">Speak in Bhojpuri, Awadhi, or Hindi</p>
+          </div>
+        </div>
+
+        <div class="transcript-section" aria-live="polite" aria-atomic="false">
+          <p class="transcript-label">Conversation</p>
+          <div class="transcript empty" id="transcript" role="log" aria-label="Conversation transcript">
+            <span>Your conversation will appear here</span>
+          </div>
+        </div>
+
+        <div class="actions">
+          <input id="text-input" type="text" placeholder="Type in Bhojpuri, Awadhi, or Hindi (e.g. हाँ, 9000000001)..." style="flex:1;min-width:180px;padding:8px 12px;border:1px solid var(--border);border-radius:var(--radius-sm);background:var(--bg);color:var(--fg);font-size:14px;" />
+          <button class="btn btn-primary btn-sm" id="send-btn" type="button">Send</button>
+          <button class="btn btn-secondary btn-sm" id="clear-btn" type="button">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6h18"/><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6"/><path d="M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/></svg>
+            Clear
+          </button>
+          <button class="btn btn-primary btn-sm" id="simulate-btn" type="button">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="5 3 19 12 5 21 5 3"/></svg>
+            Simulate Demo
+          </button>
+        </div>
+      </main>
+
+      <footer class="footer">
+        <p>Bol UP – Hackathon MVP &middot; Sandbox data only &middot; <a href="#" id="privacy-link">Privacy</a></p>
+      </footer>
+    </div>
+  </div>
+
+  <script>
+    (function() {
+      'use strict';
+
+      // DOM Elements
+      const micBtn = document.getElementById('mic-btn');
+      const micLabel = document.getElementById('mic-label');
+      const micHint = document.getElementById('mic-hint');
+      const transcriptEl = document.getElementById('transcript');
+      const clearBtn = document.getElementById('clear-btn');
+      const simulateBtn = document.getElementById('simulate-btn');
+      const textInput = document.getElementById('text-input');
+      const sendBtn = document.getElementById('send-btn');
+      const statusDots = {
+        asr: document.getElementById('asr-status'),
+        agent: document.getElementById('agent-status'),
+        tts: document.getElementById('tts-status')
+      };
+      const statusLabels = {
+        asr: document.getElementById('asr-label'),
+        agent: document.getElementById('agent-label'),
+        tts: document.getElementById('tts-label')
+      };
+
+      // State
+      let mediaRecorder = null;
+      let audioChunks = [];
+      let isRecording = false;
+      let recognition = null;
+      let stream = null;
+      let sessionId = null;
+      const SpeechRecognition = window.SpeechRecognition || window.webkitSpeechRecognition;
+      const API_BASE = window.location.protocol === 'file:' ? 'http://localhost:8000' : '';
+
+      // Demo conversation data
+      const demoSteps = [
+        { role: 'user', text: 'हमार पेंशन तीन महीना से नइखे मिलल', dialect: 'bhojpuri', confidence: 0.92 },
+        { role: 'agent', text: 'आपके पेंशन का स्टेटस HELD दिखा रहा है। बैंक वेरिफिकेशन पेंडिंग है। शिकायत दर्ज करूं?', dialect: 'hindi', confidence: 0.95 },
+        { role: 'user', text: 'हाँ, दर्ज कर दीजिए', dialect: 'bhojpuri', confidence: 0.89 },
+        { role: 'agent', text: 'मैं शिकायत दर्ज कर रहा हूँ: पेंशन तीन महीने से नहीं मिली। केस आईडी: BUP-000123', dialect: 'hindi', confidence: 0.97 }
+      ];
+
+      // Utility functions
+      function setStatus(stage, state, label) {
+        const dot = statusDots[stage];
+        const lbl = statusLabels[stage];
+        dot.className = 'status-dot ' + state;
+        lbl.textContent = label;
+      }
+
+      function addTranscriptEntry(entry) {
+        if (transcriptEl.classList.contains('empty')) {
+          transcriptEl.classList.remove('empty');
+          transcriptEl.innerHTML = '';
+        }
+        const div = document.createElement('div');
+        div.className = 'transcript-entry';
+        const avatarLabel = entry.role === 'user' ? 'आप' : 'एजेंट';
+        const avatarClass = entry.role === 'user' ? 'user' : 'agent';
+        const dialectHtml = entry.dialect ? `<span class="dialect-badge${entry.dialect === 'unknown' ? ' unknown' : ''}">${entry.dialect}</span>` : '';
+        const confidenceHtml = entry.confidence ? `<span class="transcript-confidence">${Math.round(entry.confidence * 100)}%</span>` : '';
+        div.innerHTML = `
+          <div class="transcript-avatar ${avatarClass}" aria-hidden="true">${avatarLabel}</div>
+          <div class="transcript-content">
+            <div class="transcript-role">${entry.role === 'user' ? 'You' : 'Agent'}</div>
+            <div class="transcript-text">${escapeHtml(entry.text)}</div>
+            <div class="transcript-meta">${dialectHtml}${confidenceHtml}</div>
+          </div>
+        `;
+        transcriptEl.appendChild(div);
+        transcriptEl.scrollTop = transcriptEl.scrollHeight;
+      }
+
+      function escapeHtml(text) {
+        const div = document.createElement('div');
+        div.textContent = text;
+        return div.innerHTML;
+      }
+
+      function clearTranscript() {
+        transcriptEl.classList.add('empty');
+        transcriptEl.innerHTML = '<span>Your conversation will appear here</span>';
+      }
+
+      function setMicState(state) {
+        micBtn.className = 'mic-button ' + state;
+        micBtn.setAttribute('aria-pressed', state === 'recording');
+        switch (state) {
+          case 'recording':
+            micLabel.textContent = 'Listening...';
+            micHint.textContent = 'Speak now, tap again to stop';
+            micBtn.setAttribute('aria-label', 'Stop recording');
+            break;
+          case 'processing':
+            micLabel.textContent = 'Processing...';
+            micHint.textContent = 'Please wait';
+            micBtn.setAttribute('aria-label', 'Processing');
+            break;
+          default:
+            micLabel.textContent = 'Tap to speak';
+            micHint.textContent = 'Speak in Bhojpuri, Awadhi, or Hindi';
+            micBtn.setAttribute('aria-label', 'Start recording');
+        }
+      }
+
+      // Live speech recognition (browser hi-IN) with MediaRecorder fallback
+      async function startRecording() {
+        if (SpeechRecognition) {
+          try {
+            recognition = new SpeechRecognition();
+            recognition.lang = 'hi-IN';
+            recognition.interimResults = false;
+            recognition.maxAlternatives = 1;
+
+            let gotResult = false;
+            recognition.onresult = async (event) => {
+              gotResult = true;
+              const spokenText = event.results[0][0].transcript;
+              isRecording = false;
+              setMicState('processing');
+              await sendTurn({ text: spokenText });
+            };
+            recognition.onerror = (event) => {
+              console.error('Speech recognition error:', event.error);
+              isRecording = false;
+              setMicState('idle');
+              setStatus('asr', '', 'Idle');
+              if (event.error === 'not-allowed') {
+                alert('Microphone access is required. Please allow microphone permission.');
+              }
+            };
+            recognition.onend = () => {
+              if (!gotResult && isRecording) {
+                isRecording = false;
+                setMicState('idle');
+                setStatus('asr', '', 'Idle');
+              }
+            };
+
+            recognition.start();
+            isRecording = true;
+            setMicState('recording');
+            setStatus('asr', 'recording', 'Listening');
+            return;
+          } catch (err) {
+            console.warn('SpeechRecognition failed, falling back to MediaRecorder:', err);
+          }
+        }
+
+        try {
+          stream = await navigator.mediaDevices.getUserMedia({ audio: { echoCancellation: true, noiseSuppression: true, autoGainControl: true } });
+          mediaRecorder = new MediaRecorder(stream, { mimeType: 'audio/webm;codecs=opus' });
+          audioChunks = [];
+
+          mediaRecorder.ondataavailable = (e) => {
+            if (e.data.size > 0) audioChunks.push(e.data);
+          };
+
+          mediaRecorder.onstop = async () => {
+            const audioBlob = new Blob(audioChunks, { type: 'audio/webm' });
+            await sendTurn({ audioBlob });
+            stream.getTracks().forEach(t => t.stop());
+            stream = null;
+          };
+
+          mediaRecorder.start(100);
+          isRecording = true;
+          setMicState('recording');
+          setStatus('asr', 'recording', 'Recording');
+        } catch (err) {
+          console.error('Microphone access denied:', err);
+          alert('Microphone access is required. Please allow microphone permission and try again.');
+          setMicState('idle');
+        }
+      }
+
+      function stopRecording() {
+        if (recognition && isRecording) {
+          recognition.stop();
+          isRecording = false;
+          setMicState('processing');
+          setStatus('asr', 'processing', 'Transcribing');
+          return;
+        }
+        if (mediaRecorder && mediaRecorder.state !== 'inactive') {
+          mediaRecorder.stop();
+          isRecording = false;
+          setMicState('processing');
+          setStatus('asr', 'processing', 'Transcribing');
+        }
+      }
+
+      function speakFallback(text) {
+        if (!('speechSynthesis' in window) || !text) return;
+        window.speechSynthesis.cancel();
+        const utter = new SpeechSynthesisUtterance(text);
+        utter.lang = 'hi-IN';
+        window.speechSynthesis.speak(utter);
+      }
+
+      // Live backend turn processing (text or audio)
+      async function sendTurn({ text = null, audioBlob = null } = {}) {
+        try {
+          setStatus('asr', 'processing', 'Transcribing...');
+          setStatus('agent', 'processing', 'Understanding...');
+
+          const formData = new FormData();
+          if (sessionId) formData.append('session_id', sessionId);
+          if (text !== null) formData.append('text', text);
+          if (audioBlob) formData.append('audio', audioBlob, 'recording.webm');
+
+          const res = await fetch(`${API_BASE}/api/v1/voice/turn`, {
+            method: 'POST',
+            body: formData
+          });
+          if (!res.ok) throw new Error(`HTTP ${res.status}`);
+          const data = await res.json();
+          sessionId = data.session_id;
+
+          setStatus('asr', 'active', 'Done');
+          setStatus('agent', 'active', 'Ready');
+
+          const shownUserText = text || data.user_text;
+          if (shownUserText) {
+            addTranscriptEntry({
+              role: 'user',
+              text: shownUserText,
+              dialect: data.dialect || 'unknown',
+              confidence: data.dialect_confidence || 0
+            });
+          }
+
+          if (data.response) {
+            setStatus('tts', 'processing', 'Speaking...');
+            addTranscriptEntry({
+              role: 'agent',
+              text: data.response,
+              dialect: data.dialect || 'hindi',
+              confidence: data.dialect_confidence || 0
+            });
+            if (data.audio_base64) {
+              const audio = new Audio(`data:audio/mp3;base64,${data.audio_base64}`);
+              await audio.play().catch(() => speakFallback(data.response));
+            } else {
+              speakFallback(data.response);
+            }
+            setStatus('tts', 'active', 'Done');
+          }
+        } catch (err) {
+          console.error('Voice turn failed:', err);
+          setStatus('asr', '', 'Error');
+          setStatus('agent', '', 'Offline');
+          addTranscriptEntry({
+            role: 'agent',
+            text: `Backend unavailable (${err.message}). Start uvicorn or click Simulate Demo.`,
+            dialect: 'hindi'
+          });
+        } finally {
+          setMicState('idle');
+          setTimeout(() => {
+            setStatus('asr', '', 'Idle');
+            setStatus('agent', '', 'Ready');
+            setStatus('tts', '', 'Idle');
+          }, 2000);
+        }
+      }
+
+      function sleep(ms) { return new Promise(r => setTimeout(r, ms)); }
+
+      // Simulate full demo
+      async function simulateDemo() {
+        if (isRecording) return;
+        simulateBtn.disabled = true;
+        clearTranscript();
+
+        for (let i = 0; i < demoSteps.length; i++) {
+          const step = demoSteps[i];
+          if (step.role === 'user') {
+            setMicState('recording');
+            setStatus('asr', 'recording', 'Recording');
+            await sleep(600);
+            setMicState('processing');
+            setStatus('asr', 'processing', 'Transcribing');
+            await sleep(500);
+            setStatus('asr', 'active', 'Done');
+          }
+          addTranscriptEntry(step);
+          if (step.role === 'agent') {
+            setStatus('agent', 'processing', 'Thinking');
+            await sleep(400);
+            setStatus('agent', 'active', 'Ready');
+            setStatus('tts', 'processing', 'Speaking');
+            await sleep(400);
+            setStatus('tts', 'active', 'Done');
+          }
+          await sleep(500);
+        }
+
+        setMicState('idle');
+        setTimeout(() => {
+          setStatus('asr', '', 'Idle');
+          setStatus('agent', '', 'Ready');
+          setStatus('tts', '', 'Idle');
+        }, 1500);
+        simulateBtn.disabled = false;
+      }
+
+      // Event listeners
+      micBtn.addEventListener('click', () => {
+        if (isRecording) {
+          stopRecording();
+        } else {
+          startRecording();
+        }
+      });
+
+      async function sendTextMessage() {
+        const val = textInput.value.trim();
+        if (!val) return;
+        textInput.value = '';
+        await sendTurn({ text: val });
+      }
+
+      clearBtn.addEventListener('click', () => {
+        sessionId = null;
+        clearTranscript();
+        sendTurn({ text: '' });
+      });
+      sendBtn.addEventListener('click', sendTextMessage);
+      textInput.addEventListener('keydown', (e) => {
+        if (e.key === 'Enter') {
+          e.preventDefault();
+          sendTextMessage();
+        }
+      });
+      simulateBtn.addEventListener('click', simulateDemo);
+
+      // Keyboard support
+      document.addEventListener('keydown', (e) => {
+        if (e.code === 'Space' && document.activeElement === micBtn) {
+          e.preventDefault();
+          micBtn.click();
+        }
+      });
+
+      // Handle visibility change
+      document.addEventListener('visibilitychange', () => {
+        if (document.hidden && isRecording) {
+          stopRecording();
+        }
+      });
+
+      // Initialize consent greeting on load (FR14)
+      console.log('Bol UP Voice Demo initialized');
+      sendTurn({ text: '' });
+    })();
+  </script>
+</body>
+</html>

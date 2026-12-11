@@ -1,0 +1,4 @@
+DEBUG DEMO 2
+Before confirm - state=ConversationState.READ_BACK, pending_conf=None
+After confirm - result state=confirm, wait=True, ctx state=ConversationState.CONFIRM, pending_conf={'action': 'file_grievance', 'data': {'aadhaar_last4': '5678', 'scheme_id': 'old_age_pension', 'issue_code': 'PENSION_DELAY', 'month_count': None, 'description': 'User requested grievance'}}, pending_tool=[]
+Auto 0: result state=confirm, wait=True, ctx state=ConversationState.CONFIRM, pending_tool=[], last_results=0

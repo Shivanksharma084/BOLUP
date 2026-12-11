@@ -1,0 +1,15 @@
+FULL END-TO-END DEMO
+Turn 1: State=greet_consent, Wait=True
+Turn 2: State=listen, Wait=True
+Turn 3: State=clarify, Wait=True
+Turn 4: State=act, Wait=False
+Auto: State=read_back, Wait=False
+Auto: State=listen, Wait=True
+---
+Turn 1: State=greet_consent, Wait=True
+Turn 2: State=listen, Wait=True
+Turn 3: State=clarify, Wait=True
+Turn 4: State=clarify, Wait=True
+Turn 5: State=read_back, Wait=False
+Turn 6: State=confirm, Wait=True
+Auto: State=confirm, Wait=True

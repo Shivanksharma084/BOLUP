@@ -1,0 +1,4 @@
+Intent: IntentType.FILE_GRIEVANCE
+Canonical: शिकायत दर्ज करनी है
+Entities: {'issue_code': 'OTHER'}
+Confidence: 0.7

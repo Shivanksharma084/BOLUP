@@ -1,0 +1,60 @@
+BOL UP - AGENT CORE DEMO
+==================================================
+
+--- Turn 1: Greeting ---
+Input: नमस्ते
+State: greet_consent
+Response: नमस्ते! मैं बोल यूपी हूँ। आपकी पेंशन संबंधी सहायता के लिए यहाँ हूँ। क्या मैं इस कॉल को AI प्रोसेसिंग के लिए रिकॉर्ड कर सकता हूँ?
+Wait for input: True
+Tool calls: []
+
+--- Turn 2: Consent ---
+Input: हाँ
+State: listen
+Response: धन्यवाद! कृपया बताएं मैं कैसे मदद कर सकता हूँ।
+Wait for input: True
+Tool calls: []
+
+--- Turn 3: Pension query ---
+Input: मेरा पेंशन स्टेटस बताओ
+State: clarify
+Response: पेंशन स्टेटस चेक करने के लिए, कृपया अपने आधार नंबर के अंतिम 4 अंक बताएं।
+Wait for input: True
+Tool calls: []
+
+--- Turn 4: Aadhaar ---
+Input: 1234
+State: act
+Response: 
+Wait for input: False
+Tool calls: [{'tool': <ToolName.CHECK_PENSION: 'check_pension'>, 'params': {'aadhaar_last4': '1234', 'scheme_id': None}}]
+
+--- Turn 5: Grievance start ---
+Input: शिकायत दर्ज करनी है
+State: read_back
+Response: 
+Wait for input: False
+Tool calls: []
+
+--- Turn 6: Aadhaar for grievance ---
+Input: 5678
+State: listen
+Response: कुछ और मदद चाहिए?
+Wait for input: True
+Tool calls: []
+
+--- Turn 7: Issue type ---
+Input: देरी
+State: clarify
+Response: मुझे समझ नहीं आया। कृपया फिर से बताएं - आप पेंशन स्टेटस चेक करना चाहते हैं, शिकायत दर्ज करना चाहते हैं, या योजना की जानकारी चाहते हैं?
+Wait for input: True
+Tool calls: []
+
+--- Turn 8: Confirm ---
+Input: हाँ
+State: clarify
+Response: कृपया आधार के अंतिम 4 अंक बताएं (जैसे: 1234)।
+Wait for input: True
+Tool calls: []
+
+=== DEMO COMPLETED ===

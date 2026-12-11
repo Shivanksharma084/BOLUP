@@ -1,0 +1,4 @@
+Intent: IntentType.UNKNOWN
+Canonical: देरी
+Entities: {}
+Confidence: 0.0

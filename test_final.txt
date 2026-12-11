@@ -1,0 +1,8 @@
+Bhojpuri: intent=pension_status, canonical=मेरा पेंशन तीन महीना से नइखे मिला, entities={'month_count': 3}
+Awadhi: intent=pension_status, canonical=मेरा पेंशन नहींहीं मिलल, entities={}
+Hindi: intent=pension_status, canonical=मेरा पेंशन तीन महीना से नहीं मिला, entities={'month_count': 3}
+Grievance: intent=file_grievance, canonical=शिकायत दर्ज करनी है पेंशन नहीं मिली, entities={'issue_code': 'OTHER'}
+Bhojpuri detection: {'dialect': 'bhojpuri', 'confidence': 0.8999999999999999, 'all_scores': {'bhojpuri': 0.7, 'awadhi': 0.3, 'braj': 0.0, 'bundeli': 0.0, 'hindi': 0.30000000000000004}}
+Awadhi detection: {'dialect': 'awadhi', 'confidence': 0.8999999999999999, 'all_scores': {'bhojpuri': 0.3, 'awadhi': 0.7, 'braj': 0.0, 'bundeli': 0.0, 'hindi': 0.30000000000000004}}
+Hindi detection: {'dialect': 'hindi', 'confidence': 0.95, 'all_scores': {'bhojpuri': 0.0, 'awadhi': 0.0, 'braj': 0.0, 'bundeli': 0.0, 'hindi': 0.8}}
+Hindi greeting detection: {'dialect': 'hindi', 'confidence': 0.95, 'all_scores': {'bhojpuri': 0.0, 'awadhi': 0.0, 'braj': 0.0, 'bundeli': 0.0, 'hindi': 0.8}}
